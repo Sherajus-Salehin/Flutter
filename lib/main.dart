@@ -1,0 +1,56 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+main(){
+  runApp(App1());
+}
+class App1 extends StatelessWidget{
+  const App1({super.key});
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+  return MaterialApp(
+    //debugShowCheckedModeBanner: false,
+    //ctrl+p for more material app options
+      theme: ThemeData(
+        primarySwatch: Colors.lightBlue,
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.lightBlue,
+          foregroundColor: Colors.white,
+        ),
+      ),
+      darkTheme: ThemeData(
+        primarySwatch: Colors.green,
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.green,
+          foregroundColor: Colors.white,
+        ),
+      ),
+      home:homeActivity());
+  }
+  
+}
+class homeActivity extends StatelessWidget{
+  const homeActivity({super.key});
+
+  MyScackBar(message,context){
+    return ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)));
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    return Scaffold(
+      appBar: AppBar(title: Text("WH todo"),
+      centerTitle: true,toolbarHeight: 50,
+      actions: [
+        IconButton(onPressed: (){MyScackBar("Disable Background notification", context);}, icon: Icon(Icons.alarm)),
+        IconButton(onPressed: (){}, icon: Icon(Icons.exit_to_app))
+       ],),
+      body: Text("helo"),
+    );
+  }
+}
+
